@@ -9,5 +9,7 @@ distance
 (define i 5)
 (define phrase (string-append prefix "_" suffix))
 (define inserted (string-append (substring str 0 i) "_" (substring str i)))
+(define deleted (string-append (substring str 0 i) (substring str (+ 1 i))))
 phrase
 inserted
+deleted
