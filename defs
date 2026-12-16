@@ -1,8 +1,7 @@
 (require 2htdp/image)
-(* (image-width .) (image-height .))
+(require 2htdp/universe)
 
-(overlay (circle 5 "solid" "red")
-         (rectangle 20 20 "solid" "blue"))
-(place-image (circle 5 "solid" "green")
-             50 80
-             (empty-scene 100 100))
+(define (picture-of-rocket height)
+  (place-image . 50 height (empty-scene 100 60)))
+
+(animate picture-of-rocket)
