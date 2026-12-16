@@ -4,4 +4,13 @@
 (define (picture-of-rocket height)
   (place-image . 50 height (empty-scene 100 60)))
 
-(animate picture-of-rocket)
+(define (picture-of-rocket.v2 height)
+  (cond
+    [(<= height 60)
+     (place-image . 50 height
+                  (empty-scene 100 60))]
+    [(> height 60)
+     (place-image . 50 60
+                  (empty-scene 100 60))]))
+
+(animate picture-of-rocket.v2)
