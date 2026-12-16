@@ -2,3 +2,8 @@
 (define y 4)
 (define distance (sqrt (+ (sqr x) (sqr y))))
 distance
+
+(define prefix "hello")
+(define suffix "world")
+(define phrase (string-append prefix "_" suffix))
+phrase
