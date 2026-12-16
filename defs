@@ -8,6 +8,6 @@ distance
 (define str "helloworld")
 (define i 5)
 (define phrase (string-append prefix "_" suffix))
-(define split (string-append (substring str 0 i) "_" (substring str i)))
+(define inserted (string-append (substring str 0 i) "_" (substring str i)))
 phrase
-split
+inserted
