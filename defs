@@ -1,17 +1,18 @@
 (require 2htdp/image)
 (require 2htdp/universe)
 
-(define (picture-of-rocket.v4 h)
-  (cond
-    [(<= h (- HEIGHT (/ (image-height ROCKET) 2)))
-     (place-image ROCKET 50 h (empty-scene WIDTH HEIGHT))]
-    [(> h (- HEIGHT (/ (image-height ROCKET) 2)))
-     (place-image ROCKET
-                  50 (- HEIGHT (/ (image-height ROCKET) 2))
-                  (empty-scene WIDTH HEIGHT))]))
+; constants 
+(define WIDTH  100)
+(define HEIGHT  60)
+(define EMPTY  (empty-scene WIDTH HEIGHT)) ; short for empty scene 
+(define ROCKET )
+(define ROCKET-CENTER-TO-TOP
+  (- HEIGHT (/ (image-height ROCKET) 2)))
  
-(define WIDTH 100)
-(define HEIGHT 60)
-(define ROCKET .)
-
-(animate picture-of-rocket.v4)
+; functions
+(define (picture-of-rocket.v5 h)
+  (cond
+    [(<= h ROCKET-CENTER-TO-TOP)
+     (place-image ROCKET 50 h EMPTY)]
+    [(> h ROCKET-CENTER-TO-TOP)
+     (place-image ROCKET 50 ROCKET-CENTER-TO-TOP EMPTY)]))
