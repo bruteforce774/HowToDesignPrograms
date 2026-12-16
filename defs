@@ -1,27 +1,3 @@
-(require 2htdp/image)
-(require 2htdp/universe)
-
-; properties of the "world" and the descending rocket
-(define WIDTH  100)
-(define HEIGHT  60)
-(define V 3)
-(define X 50)
- 
-; graphical constants 
-(define EMPTY  (empty-scene WIDTH HEIGHT)) ; short for empty scene 
-(define ROCKET .)
-(define ROCKET-CENTER-TO-TOP
-  (- HEIGHT (/ (image-height ROCKET) 2)))
- 
-; functions
-(define (picture-of-rocket.v6 t)
-  (cond
-    [(<= (distance t) ROCKET-CENTER-TO-TOP)
-     (place-image ROCKET X (distance t) EMPTY)]
-    [(> (distance t) ROCKET-CENTER-TO-TOP)
-     (place-image ROCKET X ROCKET-CENTER-TO-TOP EMPTY)]))
- 
-(define (distance t)
-  (* V t))
-
-(animate picture-of-rocket.v6)
+(define x 3)
+(define y 4)
+(define distance (sqrt (+ (sqr x) (sqr y))))
