@@ -14,7 +14,9 @@ distance
   (above (triangle 80 "solid" "forestgreen")
          (rectangle 20 40 "solid" "brown")))
 (define SCALE 2)
+(define cat .)
 phrase
 inserted
 deleted
 (scale SCALE TREE)
+(* (image-width cat) (image-height cat))
