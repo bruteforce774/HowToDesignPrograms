@@ -1,8 +1,6 @@
 (require 2htdp/image)
-(define sunny #true)
-(define friday #false)
 (define cat .)
-(or (not sunny) friday)
-(if (>= (image-height cat) (image-width cat))
-    "tall"
-    "wide")
+(cond
+  [(> (image-height cat) (image-width cat)) "tall"]
+  [(< (image-height cat) (image-width cat)) "wide"]
+  [else "square"])
