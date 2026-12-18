@@ -1,8 +1,8 @@
+(require 2htdp/image)
 (define x 3)
 (define y 4)
 (define distance (sqrt (+ (sqr x) (sqr y))))
 distance
-
 (define prefix "hello")
 (define suffix "world")
 (define str "helloworld")
@@ -10,6 +10,11 @@ distance
 (define phrase (string-append prefix "_" suffix))
 (define inserted (string-append (substring str 0 i) "_" (substring str i)))
 (define deleted (string-append (substring str 0 i) (substring str (+ 1 i))))
+(define TREE
+  (above (triangle 80 "solid" "forestgreen")
+         (rectangle 20 40 "solid" "brown")))
+(define SCALE 2)
 phrase
 inserted
 deleted
+(scale SCALE TREE)
